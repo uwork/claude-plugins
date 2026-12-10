@@ -1,0 +1,9 @@
+{
+    "name": "dev-plugins",
+    "description": "Claude Code plugins that support development with coding agents",
+    "owner": {
+        "name": "uwork",
+        "url": "https://github.com/uwork"
+    },
+    "plugins": []
+}
