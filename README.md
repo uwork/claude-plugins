@@ -19,6 +19,7 @@ A plugin marketplace for Claude Code.
 | Plugin | What it does |
 | --- | --- |
 | [coding-standards-plugin](./plugins/develop/coding-standards-plugin) | Rules for coding agents (comments, CLAUDE.md, TDD, commit granularity, no needless fallbacks), PR review triage, versioning, and adversarial verification, with hooks that check PR diffs, PR comment posts and plugin versions |
+| [orca-plugin](./plugins/develop/orca-plugin) | Running Claude Code on Orca as a chief that directs workers: plans, verification by a subagent under the implementing worker, autonomous merges under fixed conditions, and a hook that keeps messages to humans readable on their own |
 
 A plugin with hooks runs them in every repository once installed. Each plugin's README has a hooks section that says what they block.
 
