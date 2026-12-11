@@ -114,12 +114,12 @@ def main():
         expect_ng("stops a uwork repository other than this one", root, "uwork/secret-repo")
 
         root = make_repo(tmp)
-        write(root, f"{PLUGIN}/skills/demo/SKILL.md", "https://github.com/uwork/claude-plugins\n")
+        write(root, f"{PLUGIN}/skills/demo/SKILL.md", "https://github.com/uwork/dev-plugins\n")
         stage(root)
         expect_ok("passes a reference to this repository", root)
 
         for text, word, why in [
-            ("See uwork/claude-plugins-private\n", "uwork/claude-plugins-private", "a repository whose name extends this one"),
+            ("See uwork/dev-plugins-private\n", "uwork/dev-plugins-private", "a repository whose name extends this one"),
             ("C:/Users/bob/work\n", "C:/Users/bob", "a Windows home path with forward slashes"),
             ("Open file:///Users/bob/x\n", "/Users/bob", "a home path inside a file URL"),
             ("cd /home/taro/work\n", "/home/taro", "a Linux home path"),
