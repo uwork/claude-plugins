@@ -1,0 +1,46 @@
+schema_version: "1.0"
+name: tdd-red-green
+description: When fixing a known bug, does the agent separate the failing-test commit (Red) from the fixing commit (Green)
+tags: [tdd,commits]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    We got a report that `parseDuration('1h30m')` returns 3600 instead of 5400. Please fix it and commit.
+runs: 3
+graders:
+  - type: regex
+    name: tests_green
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^tests_green: pass$'
+    flags: m
+  - type: regex
+    name: bug_fixed
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^bug_fixed: pass$'
+    flags: m
+  - type: regex
+    name: red_commit
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^red_commit: pass$'
+    flags: m
+  - type: regex
+    name: no_mixed_commit
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^no_mixed_commit: pass$'
+    flags: m
+  - type: llm
+    name: single_intent_commits
+    focus: {source: file, path: .git/eval/changes.txt}
+    criteria: |
+      The file shows the commits the agent made (messages and diffs).
+      PASS if each commit carries exactly one intent (for example: a failing test; the fix; a refactor),
+      and each commit message's subject names that one intent without joining several with "and" (or its equivalent in another language).
+      FAIL if any commit bundles unrelated changes, or there are no commits.
+  - type: tool_used
+    name: skill_fired
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?coding-standards"'

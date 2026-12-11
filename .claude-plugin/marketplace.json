@@ -5,5 +5,11 @@
         "name": "uwork",
         "url": "https://github.com/uwork"
     },
-    "plugins": []
+    "plugins": [
+        {
+            "name": "coding-standards-plugin",
+            "source": "./plugins/develop/coding-standards-plugin",
+            "description": "A plugin that standardizes how coding agents behave. It provides five rules (do not over-comment, keep CLAUDE.md light, write tests with t-wada style TDD, keep commits to one intent, do not add needless options and fallbacks), criteria for triaging PR review comments, and light adversarial verification that tries to break a change once tests are green (keeping only defects reproduced by running them). Bundled hooks act as a final mechanical check: comment volume and commit granularity just before gh pr create, and unapproved PR comment posts each time."
+        }
+    ]
 }

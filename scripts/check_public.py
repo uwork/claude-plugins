@@ -20,7 +20,7 @@ PLUGIN_DIR = re.compile(r"^plugins/[^/]+/[^/]+$")
 PRIVATE_PATTERNS = [
     (re.compile(r"(?<![\w.-])(?:/Users|/home)/[A-Za-z0-9._-]+|\b[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9._-]+", re.I),
      "home directory path"),
-    (re.compile(r"\buwork/(?!claude-plugins(?:\.git)?(?![\w.-]))[A-Za-z0-9._-]+"),
+    (re.compile(r"\buwork/(?!dev-plugins(?:\.git)?(?![\w.-]))[A-Za-z0-9._-]+"),
      "uwork repository other than this one"),
 ]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
