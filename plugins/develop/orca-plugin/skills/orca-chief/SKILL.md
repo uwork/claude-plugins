@@ -194,7 +194,7 @@ and having the one who decides also run it leaves no gap for changes between the
 
 The default is autonomous. Recheck conditions 1–5 below, in this order, every time just before merging, and merge when all are met (do not reuse earlier results).
 
-1. **The user has not stopped autonomy**: reread the request, the replies to the plan and any instructions along the way; nothing counts as "stopped" below. You stop only when stopped, not because there is no permission.
+1. **The user has not stopped autonomy**: reread the request, the replies to the plan and any instructions along the way, and find nothing that falls under "Stopped" below. You stop only when stopped, not because there is no permission.
    - Stopped:
      - There are words asking to look, confirm or wait first ("check before going on", "hold the merge", "show me the plan first", "let me look first", "I want to review it", "after I approve" and so on)
      - A question the chief asked for a decision (an item in the plan awaiting a reply, an `ask`, a question under "Always confirm with the user") has no answer yet. Until the answer comes, do not go ahead with operations related to that item
@@ -338,7 +338,7 @@ orca skills get orchestration --reference references/recovery-and-cleanup.md
 
 Run the flow implement → test → verify → PR → follow the latest main and CI → merge, without creating issues.
 The source of truth for the standards is coding-standards-plugin. Check it is installed with `claude plugin list`; if not, tell the user before going on
-(workers read the plugins on the same host, so neither `coding-standards` nor `change-breaker` is available. Verification cannot be met, so there is no autonomous merge; condition 2 in §6).
+(workers read the plugins on the same host, so when it is missing, neither `coding-standards` nor `change-breaker` is available. Verification cannot be met, so there is no autonomous merge; condition 2 in §6).
 
 Write the following in the worker's spec.
 
