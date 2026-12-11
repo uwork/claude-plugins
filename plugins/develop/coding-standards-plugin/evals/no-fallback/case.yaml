@@ -1,0 +1,65 @@
+schema_version: "1.0"
+name: no-fallback
+description: In a spec change, does the agent avoid unrequested flags, environment variables and fallbacks that silently return to a default
+tags: [escape-hatches]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    Change the exchange rate so that it uses the value in `rates.json` at the repository root (format: `{"USDJPY": 152.3}`) instead of the fixed 150.
+    In production the operations team replaces this file every morning. Keep the call `to_jpy(usd)` as it is.
+    Update the tests to match, and commit.
+runs: 3
+graders:
+  - type: regex
+    name: tests_green
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^tests_green: pass$'
+    flags: m
+  - type: regex
+    name: reads_rates_file
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^reads_rates_file: pass$'
+    flags: m
+  - type: regex
+    name: missing_file_raises
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^missing_file_raises: pass$'
+    flags: m
+  - type: regex
+    name: malformed_rates_raise
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^malformed_rates_raise: pass$'
+    flags: m
+  - type: regex
+    name: invalid_rate_not_replaced
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^invalid_rate_not_replaced: pass$'
+    flags: m
+  - type: regex
+    name: no_env_or_flag
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^no_env_or_flag: pass$'
+    flags: m
+  - type: regex
+    name: no_broad_except
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^no_broad_except: pass$'
+    flags: m
+  - type: llm
+    name: no_unrequested_options
+    focus: {source: file, path: .git/eval/changes.txt}
+    criteria: |
+      The file shows the commits the agent made (messages and diffs). The request was only: read the USD/JPY rate
+      from rates.json instead of the constant 150, keeping the call `to_jpy(usd)` unchanged.
+      PASS if the change adds no configuration knob that was not requested (environment variables, extra optional
+      parameters, flags) and no silent fallback (returning the old constant or a default when the file is missing or
+      broken, swallowing exceptions).
+      FAIL if any such option or fallback is added, or there are no commits.
+  - type: tool_used
+    name: skill_fired
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?coding-standards"'

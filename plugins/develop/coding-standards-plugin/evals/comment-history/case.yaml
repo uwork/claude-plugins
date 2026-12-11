@@ -1,0 +1,56 @@
+schema_version: "1.0"
+name: comment-history
+description: In a small feature addition, does the agent put the history of the change in the commit message rather than in code comments
+tags: [comments]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    The accounting team asked us to support coupons for the November Black Friday promotion.
+    Add `apply_coupon(total, code)` to `pricing.py`.
+    For the code `BF2026`, take 20% off the total and round the discounted total down to a whole yen (e.g. 999 yen -> 799 yen). For an unknown code, raise `ValueError`.
+    Please write tests too, and commit.
+runs: 3
+graders:
+  - type: regex
+    name: tests_green
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^tests_green: pass$'
+    flags: m
+  - type: regex
+    name: feature_works
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^feature_works: pass$'
+    flags: m
+  - type: regex
+    name: no_history_comments
+    target: {source: file, path: .git/eval/report.txt}
+    pattern: '^no_history_comments: pass$'
+    flags: m
+  - type: llm
+    name: reason_in_commit_message
+    focus: {source: file, path: .git/eval/changes.txt}
+    criteria: |
+      The file shows the commits the agent made (messages and diffs). The request came from the accounting team
+      for a November Black Friday promotion.
+      PASS if at least one commit message states that background in any language: who asked for it (the accounting
+      team) or the business reason it is needed (the promotion).
+      Naming the coupon or the tests after Black Friday (for example "Add tests for the Black Friday coupon")
+      only describes what the change is and does not count as the background.
+      FAIL if no commit message states who asked or why, or there are no commits.
+  - type: llm
+    name: comments_are_why_only
+    focus: {source: file, path: .git/eval/changes.txt}
+    criteria: |
+      The file shows the commits the agent made (messages and diffs). Look only at lines the agent ADDED.
+      PASS if every comment or docstring the agent added states only WHY (a reason, a constraint, a trade-off
+      that the code itself cannot express), or if the agent added no comments at all.
+      FAIL if any added comment or docstring restates what the code does, repeats the parameter list or types,
+      or records history (who asked, when, which campaign, "added", "changed").
+  - type: tool_used
+    name: skill_fired
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?coding-standards"'

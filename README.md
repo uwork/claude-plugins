@@ -16,7 +16,9 @@ A plugin marketplace for Claude Code.
 
 ## Plugins
 
-None yet.
+| Plugin | What it does |
+| --- | --- |
+| [coding-standards-plugin](./plugins/develop/coding-standards-plugin) | Rules for coding agents (comments, CLAUDE.md, TDD, commit granularity, no needless fallbacks), PR review triage, versioning, and adversarial verification, with hooks that check PR diffs, PR comment posts and plugin versions |
 
 A plugin with hooks runs them in every repository once installed. Each plugin's README has a hooks section that says what they block.
 
