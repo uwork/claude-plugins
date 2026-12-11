@@ -61,7 +61,7 @@ See `evals/README.md` for the cases and what the graders count as full marks.
 ## Install
 
 ```
-/plugin marketplace add uwork/claude-plugins
+/plugin marketplace add uwork/dev-plugins
 /plugin install coding-standards-plugin@dev-plugins
 ```
 

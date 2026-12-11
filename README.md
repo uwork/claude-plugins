@@ -1,11 +1,11 @@
-# claude-plugins
+# dev-plugins
 
 A plugin marketplace for Claude Code.
 
 ## Add the marketplace
 
 ```
-/plugin marketplace add uwork/claude-plugins
+/plugin marketplace add uwork/dev-plugins
 ```
 
 ## Install a plugin
