@@ -38,6 +38,18 @@ jobs:
           shopt -s nullglob
           for dir in plugins/*/*/; do claude plugin validate "$dir"; done
 
+      - name: Mod tests (claude plugin test)
+        run: |
+          shopt -s nullglob
+          status=0
+          for dir in plugins/*/*/; do
+            find "$dir" \( -name '*.test.ts' -o -name '*.test.tsx' \) -print -quit | grep -q . || continue
+            echo "::group::$dir"
+            claude plugin test "$dir" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
       - name: Plugin tests
         run: |
           shopt -s nullglob globstar

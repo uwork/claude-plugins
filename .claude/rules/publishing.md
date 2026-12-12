@@ -23,6 +23,7 @@ Only checks that can be decided mechanically.
 | `scripts/check_public.py` | Things that must not be published, and mismatches in the marketplace layout. See the script and its test names for the list |
 | gitleaks | Secrets, in every commit of the PR |
 | `claude plugin validate` | The format of the marketplace and of each plugin |
+| `claude plugin test` | The tests of each plugin that has `*.test.ts` or `*.test.tsx` files (mods) |
 | `plugins/**/test_*.py` | Each plugin's tests |
 
 ## Merging
