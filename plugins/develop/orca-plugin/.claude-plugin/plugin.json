@@ -1,0 +1,9 @@
+{
+  "name": "orca-plugin",
+  "description": "A plugin with practices for running Claude Code on Orca (~/.orca, ORCA_* environment variables, remote execution through a relay). It defines how a chief starts and directs workers (orca-chief) on Orca's standard orchestration. Workers follow the coding-standards-plugin rules, and changes are verified by eyes other than the implementer's (a subagent under the implementing worker runs change-breaker for a light adversarial verification, only when the change meets the conditions; workers are reused per repository where possible). When needed, only the milestones are written to a GitHub issue so the work can be reviewed from outside Orca (the default is to write nothing). Messages to humans add a few words to names that came up earlier, and questions are written so they can be decided on their own. A UserPromptSubmit hook adds this rule to every prompt.",
+  "version": "2.0.0",
+  "author": {
+    "name": "uwork"
+  },
+  "license": "MIT"
+}

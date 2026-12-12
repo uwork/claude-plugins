@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "UserPromptSubmit",
+    "additionalContext": "In output to humans, when you use names that came up earlier in the conversation (labels like \"Option A\" and \"Option B\", dispatch, task and gate ids, PR and issue numbers, categories like must/should/nit, branch names, abbreviations and so on), add a few words on what they are, as in \"Option B (cache the build in CI)\" (do not repeat this if it was already explained in the same message). Write questions so they can be decided from the question alone, make each gate and AskUserQuestion choice 30 characters or fewer in words that say what it is, and put what happens with each choice in the question or in the choice's description."
+  }
+}

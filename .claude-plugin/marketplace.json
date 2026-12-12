@@ -10,6 +10,11 @@
             "name": "coding-standards-plugin",
             "source": "./plugins/develop/coding-standards-plugin",
             "description": "A plugin that standardizes how coding agents behave. It provides five rules (do not over-comment, keep CLAUDE.md light, write tests with t-wada style TDD, keep commits to one intent, do not add needless options and fallbacks), criteria for triaging PR review comments, and light adversarial verification that tries to break a change once tests are green (keeping only defects reproduced by running them). Bundled hooks act as a final mechanical check: comment volume and commit granularity just before gh pr create, and unapproved PR comment posts each time."
+        },
+        {
+            "name": "orca-plugin",
+            "source": "./plugins/develop/orca-plugin",
+            "description": "A plugin with practices for running Claude Code on Orca (~/.orca, ORCA_* environment variables, remote execution through a relay). It defines how a chief starts and directs workers (orca-chief) on Orca's standard orchestration. Workers follow the coding-standards-plugin rules, and changes are verified by eyes other than the implementer's (a subagent under the implementing worker runs change-breaker for a light adversarial verification, only when the change meets the conditions; workers are reused per repository where possible). When needed, only the milestones are written to a GitHub issue so the work can be reviewed from outside Orca (the default is to write nothing). Messages to humans add a few words to names that came up earlier, and questions are written so they can be decided on their own. A UserPromptSubmit hook adds this rule to every prompt."
         }
     ]
 }
