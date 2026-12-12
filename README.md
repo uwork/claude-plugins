@@ -20,6 +20,7 @@ A plugin marketplace for Claude Code.
 | --- | --- |
 | [coding-standards-plugin](./plugins/develop/coding-standards-plugin) | Rules for coding agents (comments, CLAUDE.md, TDD, commit granularity, no needless fallbacks), PR review triage, versioning, and adversarial verification, with hooks that check PR diffs, PR comment posts and plugin versions |
 | [orca-plugin](./plugins/develop/orca-plugin) | Running Claude Code on Orca as a chief that directs workers: plans, verification by a subagent under the implementing worker, autonomous merges under fixed conditions, and a hook that keeps messages to humans readable on their own |
+| [chief-tasks-plugin](./plugins/develop/chief-tasks-plugin) | A side pane (a mod) that keeps the Orca tasks a chief manages organized by what needs you, with worker state, PRs and CI, and buttons to answer decision gates; shown in Japanese or English to match your environment |
 
 A plugin with hooks runs them in every repository once installed. Each plugin's README has a hooks section that says what they block.
 
